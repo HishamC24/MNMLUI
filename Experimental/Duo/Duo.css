@@ -1,0 +1,33 @@
+/* @media (min-width: 450px) and (max-width: 500px) { */
+    /* ZFold8 is 475, Duo is 466 */
+
+    body {
+        margin-right: 80px;
+    }
+
+    .leading {
+        position: fixed;
+        top: 32px;
+        right: 32px;
+        gap: 8px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .trailing {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        gap: 8px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .button {
+        flex-direction: column;
+    }
+
+    .button:has(> :not(.hidden, .removed) ~ :not(.hidden, .removed)) {
+        padding: 12px 8px !important;
+    }
+/* } */

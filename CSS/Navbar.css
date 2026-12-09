@@ -293,7 +293,6 @@ nav>#large>.tab-bar>#nav-toggle {
     height: 24px;
 }
 
-
 nav>#medium>.tab-bar>svg#nav-toggle,
 nav>#large>.tab-bar>svg#nav-toggle {
     transform: rotate(180deg);
