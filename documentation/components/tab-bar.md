@@ -1,5 +1,9 @@
 # Tab Bar
 
+{% hint style="info" %}
+[Sample Page](https://hishamc24.github.io/MNMLUI/HTML/Navbar.html)
+{% endhint %}
+
 A main way to pageify content is to use a tab bar. Where a user will focus on one page at a time, a tab bar allows them to know which section they are in, and what content might be inside.
 
 ## Small (Mobile)

@@ -2,6 +2,10 @@
 
 <figure><picture><source srcset="../.gitbook/assets/Button Dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/Button Light.png" alt=""></picture><figcaption></figcaption></figure>
 
+{% hint style="info" %}
+[Sample Page](https://hishamc24.github.io/MNMLUI/HTML/Button.html)
+{% endhint %}
+
 For most glassy components, a button component would be used. Either to hold one icon depicting what action clicking it will do, or multiple icons to group related actions together in a unified space that can easily be found. Usually, accompanied by placing button(s) in the top left, top right, bottom left, or bottom right corners of the viewport.
 
 The image above is as follows:
