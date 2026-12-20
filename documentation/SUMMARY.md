@@ -3,6 +3,7 @@
 * [Home](README.md)
 * [About](about.md)
 * [Notation](notation.md)
+* [Extra Notes](extra-notes.md)
 
 ## Components
 
