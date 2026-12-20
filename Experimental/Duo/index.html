@@ -48,6 +48,16 @@
                     <path d="M6 9l6 6l6 -6" />
                 </svg>
             </div>
+            <div class="glassy button" id="fullscreen">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
+                    <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+                    <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                    <path d="M16 20h2a2 2 0 0 0 2 -2v-2" />
+                </svg>
+            </div>
         </div>
         <div class="trailing">
             <div class="glassy button">
@@ -82,6 +92,9 @@
             </div>
         </div>
     </nav>
+    <div class="card">
+        <p id="deviceRatio"></p>
+    </div>
     <div class="card">
         <p>
             Lorem ipsum dolor sit amet consectetur adipiscing elit. Semper vel class aptent taciti sociosqu ad
@@ -142,4 +155,26 @@
         </p>
     </div>
     <script src="../../MNMLUI.js"></script>
+    <script>
+        const deviceRatioEl = document.getElementById('deviceRatio');
+
+        function updateAspectRatio() {
+            if (!deviceRatioEl) return;
+            const ratio = window.innerWidth / window.innerHeight;
+            deviceRatioEl.textContent = "Your aspect ratio is: " + ratio.toFixed(5);
+        }
+
+        updateAspectRatio();
+        window.addEventListener('resize', updateAspectRatio);
+        const fullscreenBtn = document.getElementById('fullscreen');
+
+        fullscreenBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+            } else {
+                (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+            }
+        });
+
+    </script>
 </body>
