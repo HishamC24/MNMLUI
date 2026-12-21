@@ -19,6 +19,20 @@
         * {
             font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
         }
+
+        @media (device-posture: continuous) {
+            #foldableState::after {
+                content: "\A CSS Folded State: Continuous";
+                white-space: pre-line;
+            }
+        }
+
+        @media (device-posture: folded) {
+            #foldableState::after {
+                content: "\A CSS Folded State: Folded";
+                white-space: pre-line;
+            }
+        }
     </style>
     <link rel="stylesheet" href="Duo.css">
 </head>
@@ -49,8 +63,8 @@
                 </svg>
             </div>
             <div class="glassy button" id="fullscreen">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
-                    stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                     <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
                     <path d="M4 16v2a2 2 0 0 0 2 2h2" />
@@ -94,6 +108,7 @@
     </nav>
     <div class="card">
         <p id="deviceRatio"></p>
+        <p id="foldableState"></p>
     </div>
     <div class="card">
         <p>
@@ -166,6 +181,8 @@
 
         updateAspectRatio();
         window.addEventListener('resize', updateAspectRatio);
+
+
         const fullscreenBtn = document.getElementById('fullscreen');
 
         fullscreenBtn.addEventListener('click', () => {
@@ -176,5 +193,20 @@
             }
         });
 
+        const foldableStateEl = document.getElementById('foldableState');
+        const posture = navigator.devicePosture;
+
+        function updateFoldableState() {
+            if (!posture) {
+                foldableStateEl.textContent = 'JS Folded State: UNSUPPORTED';
+                return;
+            }
+
+            foldableStateEl.textContent = "JS Folded state: " + posture.type;
+        }
+
+        updateFoldableState();
+
+        posture.addEventListener('change', updateFoldableState);
     </script>
 </body>
