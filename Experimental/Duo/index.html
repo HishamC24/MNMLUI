@@ -20,6 +20,19 @@
             font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
+        table th,
+        table td {
+            text-align: left;
+            padding: 0 16px 0 0;
+        }
+
+        table {
+            border-collapse: separate;
+            /* border-spacing: 16px 0; */
+            margin: 0px 32px;
+            padding-bottom: 32px;
+        }
+
         @media (device-posture: continuous) {
             #foldableState::after {
                 content: "\A CSS Folded State: Continuous";
@@ -109,6 +122,47 @@
     <div class="card">
         <p id="deviceRatio"></p>
         <p id="foldableState"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Aspect Ratio</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">9:16</th>
+                    <td>0.563</td>
+                    <td>portrait</td>
+                </tr>
+                <tr>
+                    <th scope="row">2:3</th>
+                    <td>0.667</td>
+                    <td>portrait</td>
+                </tr>
+                <tr>
+                    <th scope="row">3:4</th>
+                    <td>0.750</td>
+                    <td>portrait</td>
+                </tr>
+                <tr>
+                    <th scope="row">4:3</th>
+                    <td>1.333</td>
+                    <td>landscape</td>
+                </tr>
+                <tr>
+                    <th scope="row">3:2</th>
+                    <td>1.50</td>
+                    <td>landscape</td>
+                </tr>
+                <tr>
+                    <th scope="row">16:9</th>
+                    <td>1.778</td>
+                    <td>landscape</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
     <div class="card">
         <p>
