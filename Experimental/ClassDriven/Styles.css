@@ -1,0 +1,464 @@
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@master/SF-Pro-Display-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SF Pro Display';
+    src: url('https://cdn.jsdelivr.net/gh/sahibjotsaggu/San-Francisco-Pro-Fonts@master/SF-Pro-Display-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+* {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: none;
+}
+
+.button:has(> svg ~ svg) {
+    padding: 8px 12px;
+    gap: 12px;
+}
+
+#topBtns,
+#bottomBtns {
+    display: flex;
+    justify-content: space-between;
+    /* align-items: center; */
+    gap: 8px;
+    width: 100%;
+}
+
+#topBtns {
+    position: fixed;
+    top: 32px;
+    left: 32px;
+    right: 32px;
+    width: auto;
+}
+
+/* #topBtns>.leading {
+    position: fixed;
+    top: 32px;
+    left: 32px;
+}
+
+#topBtns>.trailing {
+    position: fixed;
+    top: 32px;
+    right: 32px;
+}
+
+#bottomBtns>.leading {
+    position: fixed;
+    bottom: 32px;
+    left: 32px;
+}
+
+#bottomBtns>.trailing {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+} */
+
+#topBtns>.leading,
+#topBtns>.trailing,
+#bottomBtns>.leading,
+#bottomBtns>.trailing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav svg * {
+    color: inherit;
+}
+
+nav,
+nav * {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    transition: color 0.25s ease-in-out;
+}
+
+nav {
+    z-index: 2;
+    position: fixed;
+}
+
+nav[type="Small"] {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    gap: 8px;
+    padding: 0 32px 32px 32px;
+    width: calc(100vw - 64px);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+nav[type="Small"]>#tabBar {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    padding: 0 8px;
+    flex: 1 1 0%;
+    max-width: max-content;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+    /* max-width: 304px; */
+    /* at 475px viewport max width is 339px (-16 for padding), this was the calculated width, idk at what point the iPad does it but ok*/
+    /* nvm, im just gonna cap each tab bar item to 86px, so 86*4-8*3-(16) */
+    /* update, 112 instead to match apple's 106 (weird number, so i rounded to 64+48) */
+}
+
+nav[type="Small"]>#tabBar>.tabItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 0%;
+    margin-left: -4px;
+    margin-right: -4px;
+    width: 112px;
+    max-width: 112px;
+    min-width: 0;
+}
+
+nav[type="Small"]>#tabBar>.tabItem>p {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+nav[type="Small"]>#tabBar>.tabItem#selected {
+    color: var(--MNMLUI-ACCENT);
+    position: relative;
+}
+
+nav[type="Small"]>#tabBar>.tabItem#selected>svg {
+    color: var(--MNMLUI-ACCENT);
+}
+
+nav[type="Small"]>#tabBar>.tabItem#selected>p {
+    color: var(--MNMLUI-ACCENT);
+    z-index: 4;
+}
+
+nav[type="Small"]>#tabBar>.tabItem#selected::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 56px;
+    width: 100%;
+    border-radius: 28px;
+    background-color: rgba(0, 0, 0, 0.1);
+    z-index: 3;
+}
+
+nav[type="Small"]>#accessoryBar {
+    order: -1;
+    width: calc(100vw - 64px);
+    height: 48px;
+    gap: 8px;
+    overflow: hidden;
+}
+
+nav[type="Small"]>#actionBtn {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+nav[type="Small"].compact {
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+nav[type="Small"].compact>#tabBar {
+    height: 48px;
+    width: 48px;
+    padding: 0;
+    flex: 0 0 auto;
+    justify-content: center;
+}
+
+nav[type="Small"].compact>#tabBar>.tabItem>p {
+    display: none;
+}
+
+nav[type="Small"].compact>#tabBar>.tabItem:not(#selected) {
+    display: none;
+}
+
+nav[type="Small"].compact>#tabBar>.tabItem#selected::before {
+    display: none;
+}
+
+nav[type="Small"].compact>#accessoryBar {
+    order: 0;
+    width: auto;
+    flex: 1 1 0%;
+}
+
+nav[type="Small"].compact>#actionBtn {
+    height: 48px;
+    width: 48px;
+}
+
+
+@media (prefers-color-scheme: dark) {
+    nav[type="Small"]>#tabBar>.tabItem#selected::before {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+
+
+
+
+nav[type="Medium"] {
+    position: fixed;
+    top: 32px;
+    bottom: 32px;
+    right: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: auto;
+    pointer-events: none;
+}
+
+body:has(nav[type="Medium"]:not(.removed)) {
+    margin-right: 80px;
+}
+
+nav[type="Medium"]>* {
+    pointer-events: auto;
+}
+
+/* Flatten #topBtns and #bottomBtns so their .leading/.trailing slots live in the rail */
+nav[type="Medium"] #topBtns,
+nav[type="Medium"] #bottomBtns {
+    display: contents;
+}
+
+/* Order from top to bottom: top leading -> top trailing -> bottom leading -> bottom trailing */
+nav[type="Medium"] #topBtns>.leading {
+    order: 1;
+}
+
+nav[type="Medium"] #topBtns>.trailing {
+    order: 2;
+}
+
+nav[type="Medium"] #bottomBtns>.leading {
+    order: 3;
+}
+
+nav[type="Medium"] #bottomBtns>.trailing {
+    order: 4;
+}
+
+/* Push bottom slots + tabBar + actionBtn to the bottom half while letting them stack naturally */
+nav[type="Medium"] #bottomBtns>.leading {
+    margin-top: auto;
+}
+
+nav[type="Medium"]>#tabBar {
+    order: 5;
+    box-sizing: border-box;
+    width: 48px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+nav[type="Medium"]>#actionBtn {
+    order: 6;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Keep each slot and .button pill vertical with zero overlap */
+nav[type="Medium"] #topBtns>.leading,
+nav[type="Medium"] #topBtns>.trailing,
+nav[type="Medium"] #bottomBtns>.leading,
+nav[type="Medium"] #bottomBtns>.trailing {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+nav[type="Medium"] .button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: none;
+}
+
+nav[type="Medium"] .button:has(> svg ~ svg) {
+    padding: 12px 8px;
+    gap: 12px;
+}
+
+nav[type="Medium"]>#tabBar>.tabItem {
+    box-sizing: border-box;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+nav[type="Medium"]>#tabBar>.tabItem#selected {
+    border-radius: 28px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+nav[type="Medium"]>#tabBar>.tabItem#selected>svg {
+    color: var(--MNMLUI-ACCENT);
+}
+
+/* Keep #accessoryBar pinned along the bottom edge, 112px from the right rail */
+nav[type="Medium"]>#accessoryBar {
+    position: fixed;
+    left: 32px;
+    right: 112px;
+    bottom: 32px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    z-index: 3;
+}
+
+@media (prefers-color-scheme: dark) {
+    nav[type="Medium"]>#tabBar>.tabItem#selected {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+nav[type="Large"] {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+nav[type="Large"]>* {
+    pointer-events: auto;
+}
+
+nav[type="Large"] #topBtns {
+    top: 16px;
+    left: 16px;
+    right: 16px;
+}
+
+nav[type="Large"] #bottomBtns {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+}
+
+nav[type="Large"]>#tabBar {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: fit-content;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+nav[type="Large"]>#tabBar>.tabItem {
+    box-sizing: border-box;
+    border-radius: 24px;
+    padding: 8px 12px;
+}
+
+
+nav[type="Large"]>#tabBar>.tabItem#selected {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+nav[type="Large"]>#tabBar>.tabItem#selected>p {
+    color: var(--MNMLUI-ACCENT);
+}
+
+
+nav[type="Large"]>#tabBar>#nav-toggle {
+    width: 24px;
+    stroke-width: 1.5;
+    padding: 0 16px 0 20px;
+}
+
+nav[type="Large"]>#tabBar>#actionBtn {
+    width: 24px;
+    stroke-width: 1.5;
+    padding: 0 20px 0 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+    nav[type="Large"]>#tabBar>.tabItem#selected {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+
+
+
+
+
+/* nav[type="Large"] #tabBar>#nav-toggle,
+nav[type="Ultra"] #tabBar>#nav-toggle {
+    transform: rotate(180deg);
+} */
+
+nav.removed {
+    display: none !important;
+}
